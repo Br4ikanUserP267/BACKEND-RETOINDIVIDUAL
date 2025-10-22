@@ -3,23 +3,29 @@ import { Incident } from './incident.entity';
 
 @Entity('clients')
 export class Client {
-    @PrimaryGeneratedColumn()
-    id: number;
+    @PrimaryGeneratedColumn('uuid')
+    id: string;
 
-    @Column()
+    @Column({ nullable: true })
     dni: string;
 
     @Column()
     name: string;
 
-    @Column()
+    @Column({ unique: true })
     email: string;
 
-    @Column()
+    @Column({ nullable: true })
     phone: string;
 
-    @Column()
+    @Column({ nullable: true })
     address: string;
+
+    @Column({ select: false })
+    password: string;
+
+    @Column({ default: 'user' })
+    role: string;
 
     @OneToMany(() => Incident, (incident) => incident.client)
     incidents: Incident[];
@@ -28,5 +34,5 @@ export class Client {
     createdAt: Date;
 
     @UpdateDateColumn()
-    updateAt: Date;
+    updatedAt: Date;
 }

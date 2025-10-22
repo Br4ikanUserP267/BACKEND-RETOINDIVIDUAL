@@ -10,10 +10,17 @@ import { ThrottlerModule } from '@nestjs/throttler';
 import { Incident } from './database/entities/incident.entity';
 import { Grade } from './database/entities/grade.entity';
 import { Client } from './database/entities/client.entity';
+import { AuthModule } from './modules/auth.module';
+import { IncidentsModule } from './modules/incidents.module';
 
 @Module({
   imports: [
-    ConfigModule.forRoot({ ignoreEnvFile: true, isGlobal: true, load: [databaseConfig] }),
+    ConfigModule.forRoot({ 
+      ignoreEnvFile: false, 
+      isGlobal: true, 
+      load: [databaseConfig],
+      envFilePath: '.env',
+    }),
     TypeOrmModule.forRoot(dataSource.options),
     LoggerModule.forRoot({
       pinoHttp: {
@@ -29,6 +36,8 @@ import { Client } from './database/entities/client.entity';
       { name: 'long', ttl: 60000, limit: 100 },
     ]),
     TypeOrmModule.forFeature([Client, Grade, Incident]),
+    AuthModule,
+    IncidentsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

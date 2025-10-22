@@ -54,3 +54,15 @@ pids
 
 # Diagnostic reports (https://nodejs.org/api/report.html)
 report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# Docker volumes
+postgres_data/
+redis_data/
+
+# Database files
+*.db
+*.sqlite
+
+# Uploads
+uploads/
+attachments/
